@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Temperatura Local</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:40px; background:#eef; }
+        input, select, button { margin: 6px; padding: 3px 10px; }
+        .res { font-weight: bold; color: #224; margin-top: 20px;}
+    </style>
+</head>
+<body>
+    <h1>Conversor de Temperatura</h1>
+    <label>Valor:</label>
+    <input id="valor" type="number" step="any" required>
+    <select id="tipo">
+        <option value="c_f">Celsius a Fahrenheit</option>
+        <option value="f_c">Fahrenheit a Celsius</option>
+        <option value="c_k">Celsius a Kelvin</option>
+        <option value="k_c">Kelvin a Celsius</option>
+        <option value="f_k">Fahrenheit a Kelvin</option>
+        <option value="k_f">Kelvin a Fahrenheit</option>
+    </select>
+    <button onclick="convertir()">Convertir</button>
+    <div id="resultado" class="res"></div>
+
+<script>
+function convertir() {
+    var valor = parseFloat(document.getElementById('valor').value);
+    var tipo = document.getElementById('tipo').value;
+    var res = "";
+    if (isNaN(valor)) {
+        res = "¡Por favor, ingresa un número!";
+    } else {
+        switch(tipo) {
+            case "c_f":
+                res = valor + "°C = " + ((valor * 9/5) + 32).toFixed(2) + "°F";
+                break;
+            case "f_c":
+                res = valor + "°F = " + ((valor - 32) * 5/9).toFixed(2) + "°C";
+                break;
+            case "c_k":
+                res = valor + "°C = " + (valor + 273.15).toFixed(2) + " K";
+                break;
+            case "k_c":
+                res = valor + " K = " + (valor - 273.15).toFixed(2) + "°C";
+                break;
+            case "f_k":
+                res = valor + "°F = " + ((valor + 459.67) * 5/9).toFixed(2) + " K";
+                break;
+            case "k_f":
+                res = valor + " K = " + (valor * 9/5 - 459.67).toFixed(2) + "°F";
+                break;
+            default:
+                res = "Conversión no soportada.";
+        }
+    }
+    document.getElementById('resultado').textContent = res;
+}
+</script>
+</body>
+</html>
